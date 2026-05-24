@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import jsPDF from "jspdf";
@@ -274,31 +274,42 @@ else {
 
     <div className="min-h-screen bg-zinc-950 text-white p-10">
 
-      {/* HEADER */}
+{/* HEADER */}
 
-      <div className="mb-12 flex justify-between items-center">
+<div className="mb-12 flex justify-between items-center">
 
-        <div>
+  <div>
 
-          <h1 className="text-6xl font-black text-cyan-400 mb-4">
-            ErgoWatch AI
-          </h1>
+    <h1 className="text-6xl font-black text-cyan-400 mb-4">
+      ErgoWatch AI
+    </h1>
 
-          <p className="text-zinc-400 text-lg">
-            Plataforma inteligente de monitoreo ergonómico
-            y psicosocial basada en ISO 45001.
-          </p>
+    <p className="text-zinc-400 text-lg">
+      Plataforma inteligente de monitoreo ergonómico
+      y psicosocial basada en ISO 45001.
+    </p>
 
-        </div>
+    <div className="mt-6">
 
-        <button
-          onClick={generarPDF}
-          className="bg-green-500 hover:bg-green-400 transition px-6 py-4 rounded-2xl font-bold text-black"
-        >
-          Generar Reporte PDF
-        </button>
+      <Link
+        href="/"
+        className="bg-cyan-500 hover:bg-cyan-400 transition px-6 py-4 rounded-2xl font-bold text-black inline-block"
+      >
+        Volver al Dashboard
+      </Link>
 
-      </div>
+    </div>
+
+  </div>
+
+  <button
+    onClick={generarPDF}
+    className="bg-green-500 hover:bg-green-400 transition px-6 py-4 rounded-2xl font-bold text-black"
+  >
+    Generar Reporte PDF
+  </button>
+
+</div>
 
       {/* DASHBOARD */}
 

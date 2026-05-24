@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import {
@@ -63,19 +63,30 @@ export default function Home() {
 
     <div className="min-h-screen bg-zinc-950 text-white p-10">
 
-      {/* HEADER */}
-      <div className="mb-10">
+{/* HEADER */}
 
-        <h1 className="text-5xl font-bold text-cyan-400 mb-4">
-          ErgoWatch Dashboard
-        </h1>
+<div className="mb-10">
 
-        <p className="text-zinc-400 text-lg">
-          Monitoreo ergonómico y psicosocial inteligente
-        </p>
+  <h1 className="text-5xl font-bold text-cyan-400 mb-4">
+    ErgoWatch Dashboard
+  </h1>
 
-      </div>
+  <p className="text-zinc-400 text-lg">
+    Monitoreo ergonómico y psicosocial inteligente
+  </p>
 
+  <div className="mt-6">
+
+    <Link
+      href="/evaluacion"
+      className="bg-cyan-500 hover:bg-cyan-400 transition px-6 py-4 rounded-2xl font-bold text-black inline-block"
+    >
+      Ir a Evaluación
+    </Link>
+
+  </div>
+
+</div>
       {/* KPIS */}
       <div className="grid md:grid-cols-4 gap-6 mb-10">
 

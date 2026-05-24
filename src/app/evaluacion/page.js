@@ -144,41 +144,48 @@ export default function Evaluacion() {
     let nivelRiesgo = "";
     let textoRecomendacion = "";
 
-    // ALTO
-    if (
-      estres >= 8 &&
-      fatiga >= 8 &&
-      pausas < 2 &&
-      horasNocturnas >= 5
-    ) {
+// SISTEMA DE PUNTAJE INTELIGENTE
 
-      nivelRiesgo = "ALTO";
+let puntaje = 0;
 
-      textoRecomendacion =
-        "Se recomienda descanso compensatorio, reducción de carga nocturna y pausas activas inmediatas.";
-    }
+// ESTRES
+puntaje += estres;
 
-    // MEDIO
-    else if (
-      estres >= 5 ||
-      fatiga >= 5 ||
-      horasNocturnas >= 3
-    ) {
+// FATIGA
+puntaje += fatiga;
 
-      nivelRiesgo = "MEDIO";
+// HORAS NOCTURNAS
+puntaje += horasNocturnas;
 
-      textoRecomendacion =
-        "Se recomienda monitoreo preventivo y aumento de pausas activas.";
-    }
+// LAS PAUSAS REDUCEN RIESGO
+puntaje -= pausas;
 
-    // BAJO
-    else {
+// RIESGO ALTO
+if (puntaje >= 20) {
 
-      nivelRiesgo = "BAJO";
+  nivelRiesgo = "ALTO";
 
-      textoRecomendacion =
-        "El operador presenta condiciones ergonómicas estables.";
-    }
+  textoRecomendacion =
+    "Se recomienda intervención ergonómica inmediata, reducción de carga laboral nocturna y descanso compensatorio.";
+}
+
+// RIESGO MEDIO
+else if (puntaje >= 10) {
+
+  nivelRiesgo = "MEDIO";
+
+  textoRecomendacion =
+    "Se recomienda monitoreo preventivo, pausas activas frecuentes y seguimiento ergonómico.";
+}
+
+// RIESGO BAJO
+else {
+
+  nivelRiesgo = "BAJO";
+
+  textoRecomendacion =
+    "El operador presenta condiciones ergonómicas estables.";
+}
 
     setRiesgo(nivelRiesgo);
     setRecomendacion(textoRecomendacion);
@@ -454,7 +461,7 @@ export default function Evaluacion() {
           <div>
 
             <label className="block mb-2 text-zinc-300">
-              Pausas Activas
+              Cantidad de Pausas Activas
             </label>
 
             <input
